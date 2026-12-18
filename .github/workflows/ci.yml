@@ -52,3 +52,20 @@ jobs:
           persist-credentials: false
       - name: Gitleaks on the whole history
         run: ./build.sh secrets
+
+  cooldown:
+    name: Image cooldown
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # Every image a FROM line adds was created at least 7 days ago; a young
+      # image fails with the date it can be taken (re-run the check then).
+      - name: Check the age of added images
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/image-cooldown.mjs "origin/${BASE_REF}"
