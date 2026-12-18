@@ -67,7 +67,9 @@ This repository and its images are public, so a token must never reach either:
 ## Updates
 
 Dependabot proposes new upstream images and GitHub Actions weekly, 7 days
-after their release. A new Gitleaks, Trivy or OSV-Scanner release also needs
+after their release. It can't tell when an image on ghcr.io was published, so
+the **Image cooldown** check (`scripts/image-cooldown.mjs`) fails a pull
+request that adds an image created less than 7 days ago. A new Gitleaks, Trivy or OSV-Scanner release also needs
 the `*_VERSION` argument in its Dockerfile: the build stops until they match.
 Go dependencies with known vulnerabilities are listed in `GO_UPGRADES`, at the
 first versions that fix them.
