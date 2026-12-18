@@ -9,7 +9,8 @@ What it is and how to build: README.md.
   files), and no `ARG` or `ENV` carries a secret.
 - Images are published only by `./build.sh publish`, from a clean `main` that
   matches GitHub, never from CI and never with `docker push` by hand.
-- Every `FROM` is pinned by tag and digest. A Gitleaks, Trivy or OSV-Scanner
+- Every `FROM` is pinned by tag and digest, and an image is taken only 7 days
+  after it was created (the Image cooldown check). A Gitleaks, Trivy or OSV-Scanner
   image update also updates its `*_VERSION` argument.
 - A failing check is fixed, not silenced: accept a vulnerability in
   `.trivyignore.yaml` only when no fix can be used yet, with the reason and an
