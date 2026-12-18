@@ -1,0 +1,5 @@
+#!/bin/sh
+# Gitleaks on the history before anything is pushed: this repository is
+# public, so a token committed by mistake must never reach GitHub.
+# Turn on once per clone: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/build.sh" secrets

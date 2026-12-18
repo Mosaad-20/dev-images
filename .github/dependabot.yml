@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # The pinned images in images/*/Dockerfile. A new Gitleaks, Trivy or
+  # OSV-Scanner release also needs its *_VERSION in the same Dockerfile: the
+  # build stops until they match.
+  - package-ecosystem: docker
+    directories: ["/images/*"]
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Riyadh
+    # Wait 7 days after a release, so a malicious or broken one is usually
+    # pulled first.
+    cooldown:
+      default-days: 7
+    groups:
+      images:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Riyadh
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
