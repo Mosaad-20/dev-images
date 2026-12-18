@@ -16,6 +16,11 @@ updates:
     groups:
       images:
         patterns: ["*"]
+    ignore:
+      # The node image is Node.js 24, the line its projects target; a new major
+      # (26, …) is a new image, added by hand, not an update of this one.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
     commit-message:
       prefix: chore
 
