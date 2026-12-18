@@ -7,21 +7,20 @@
 # the Go toolchain the image ships for Go call analysis (not available here).
 
 # The release in the last FROM line; the build stops if they differ.
-ARG OSV_SCANNER_VERSION=v2.7.1
+ARG OSV_SCANNER_VERSION=v2.8.0
 
 FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS build
 ARG OSV_SCANNER_VERSION
-# Dependencies with known vulnerabilities, at the first versions that fix them.
-ARG GO_UPGRADES="golang.org/x/net@v0.65.0 golang.org/x/crypto@v0.62.0 go.opentelemetry.io/otel/trace@v1.47.0"
+# Dependencies with known vulnerabilities, at the first versions that fix them
+# (none in v2.8.0).
+ARG GO_UPGRADES=""
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
 # The module's source from the Go module proxy (checked against sum.golang.org),
 # built as the official release is (go version -m on its binary).
 RUN dir="$(go mod download -json "github.com/google/osv-scanner/v2@${OSV_SCANNER_VERSION}" | grep '"Dir"' | cut -d '"' -f 4)" \
     && cp -R "$dir/." . && chmod -R u+w . \
-    && go get ${GO_UPGRADES} \
-    # OpenTelemetry 1.47 imports a package of a module the release didn't need.
-    && go mod tidy \
+    && if [ -n "${GO_UPGRADES}" ]; then go get ${GO_UPGRADES} && go mod tidy; fi \
     && go build -trimpath -o /out/osv-scanner ./cmd/osv-scanner \
     && /out/osv-scanner --version | grep -qx "osv-scanner version: ${OSV_SCANNER_VERSION#v}"
 
