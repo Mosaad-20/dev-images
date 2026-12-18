@@ -5,7 +5,7 @@
 # repositories, and npm dependencies from git). npm's cache is /npm-cache,
 # writable by any user, so containers can run as the host user (a new volume
 # mounted there takes these permissions).
-FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \

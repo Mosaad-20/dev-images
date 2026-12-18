@@ -25,7 +25,7 @@ RUN dir="$(go mod download -json "github.com/google/osv-scanner/v2@${OSV_SCANNER
     && go build -trimpath -o /out/osv-scanner ./cmd/osv-scanner \
     && /out/osv-scanner --version | grep -qx "osv-scanner version: ${OSV_SCANNER_VERSION#v}"
 
-FROM ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde
+FROM ghcr.io/google/osv-scanner:v2.8.0@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e
 ARG OSV_SCANNER_VERSION
 RUN if ! /osv-scanner --version | grep -qx "osv-scanner version: ${OSV_SCANNER_VERSION#v}"; then \
         echo "images/osv-scanner/Dockerfile: set OSV_SCANNER_VERSION to the image's release ($(/osv-scanner --version | head -n 1))" >&2; exit 1; \
